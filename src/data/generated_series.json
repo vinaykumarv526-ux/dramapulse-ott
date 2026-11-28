@@ -1,0 +1,76 @@
+{
+  "series_title": "The Billionaire's Hidden Heiress",
+  "genre": "Revenge & Billionaire Heiress",
+  "premise": "Betrayed by her ungrateful husband, Sarah Hastings reveals her secret identity as the trillion-dollar queen.",
+  "target_episodes": 100,
+  "free_episodes": 5,
+  "characters": [
+    {
+      "name": "Sarah Hastings",
+      "role": "Female Protagonist (Secret Heiress)",
+      "visual_prompt": "Photorealistic 24-year-old beautiful businesswoman, sharp brown eyes, elegant posture, silk black dress, cinematic lighting, ultra-realistic skin texture, 8k"
+    },
+    {
+      "name": "Alexander Vance",
+      "role": "Male Protagonist (Ruthless Billionaire CEO)",
+      "visual_prompt": "Photorealistic 28-year-old striking handsome man, sharp jawline, tailored charcoal Italian suit, cold intense stare, cinematic lighting, 8k"
+    },
+    {
+      "name": "Evelyn Vance",
+      "role": "Antagonist (Arrogant Rival)",
+      "visual_prompt": "Photorealistic 25-year-old glamorous woman, sneering smirk, haute couture designer red gown, diamond earrings, cinematic lighting"
+    }
+  ],
+  "sample_episodes": [
+    {
+      "episode": 1,
+      "title": "The Divorce Contract",
+      "is_free": true,
+      "hook": "Sarah is thrown onto the rain-soaked pavement as her divorce papers flutter in the wind.",
+      "cliffhanger": "Alexander signs the paper, unaware that Sarah holds the deed to his entire conglomerate.",
+      "dialogue": [
+        {
+          "speaker": "Alexander",
+          "line": "Sign it, Sarah. You were never more than an ornament in this house."
+        },
+        {
+          "speaker": "Sarah",
+          "line": "Three years I gave you my heart. Today, you take back your name, but tomorrow... you will beg on your knees."
+        }
+      ],
+      "shots": [
+        {
+          "camera": "Dramatic low-angle dolly push-in",
+          "prompt": "Cinematic vertical 9:16 shot of handsome CEO signing a legal document on a marble desk, rain outside, moody lighting"
+        },
+        {
+          "camera": "Extreme close-up tear on cheek",
+          "prompt": "Cinematic vertical 9:16 portrait of young woman with resolute eyes, tear rolling down, rain in background"
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "title": "The Red Carpet Slap",
+      "is_free": true,
+      "hook": "Evelyn corners Sarah at the luxury gala, pouring champagne over Sarah's dress.",
+      "cliffhanger": "The Supreme Chairman walks in and addresses Sarah as 'Madam President'.",
+      "dialogue": [
+        {
+          "speaker": "Evelyn",
+          "line": "You think an outcast like you belongs in the billionaire circle? Know your place!"
+        },
+        {
+          "speaker": "Sarah",
+          "line": "My place is at the top. And you just spilled wine on a dress worth your family's entire company."
+        }
+      ],
+      "shots": [
+        {
+          "camera": "Medium vertical shot",
+          "prompt": "Luxury ballroom banquet, glamorous woman spilling wine on another woman, shocked crowd in background, bokeh lights"
+        }
+      ]
+    }
+  ]
+}
