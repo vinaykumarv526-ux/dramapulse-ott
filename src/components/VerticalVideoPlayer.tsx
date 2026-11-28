@@ -291,7 +291,7 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
         {/* Dynamic AI Subtitles Overlay */}
         <div className="mb-3 bg-black/60 backdrop-blur-sm border border-yellow-500/30 px-3 py-1.5 rounded-lg max-w-[85%]">
           <span className="text-yellow-400 font-extrabold text-xs tracking-wide">
-            "Three years I gave you my heart. Today you divorce me, but tomorrow you will beg!"
+            "{currentEpisode.cliffhanger || currentEpisode.hook}"
           </span>
         </div>
 
