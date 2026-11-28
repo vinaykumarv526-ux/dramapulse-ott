@@ -86,10 +86,14 @@ export default function Home() {
               {/* Free Trial Banner */}
               <div className="bg-red-600/10 border border-red-500/30 rounded-xl p-3 flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-bold text-white">Episodes 1 to 5 are 100% Free</div>
-                  <div className="text-[11px] text-zinc-400">7-Day VIP Trial for ₹2, then ₹79/mo</div>
+                  <div className="text-xs font-bold text-white">
+                    {selectedSeries.isCompletelyFree ? "⭐ 100% Free Drama (No Paywall)" : "Episodes 1 to 5 are 100% Free"}
+                  </div>
+                  <div className="text-[11px] text-zinc-400">
+                    {selectedSeries.isCompletelyFree ? "Stream all episodes with zero subscription" : "7-Day VIP Trial for ₹2, then ₹79/mo"}
+                  </div>
                 </div>
-                {!isVip && (
+                {!isVip && !selectedSeries.isCompletelyFree && (
                   <button
                     onClick={() => setIsPaywallOpen(true)}
                     className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-red-600 to-amber-500 text-white font-bold text-xs shadow-md shadow-red-600/20"
@@ -146,8 +150,8 @@ export default function Home() {
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                    <div className="absolute top-3 left-3 bg-red-600 text-white font-black text-[10px] uppercase px-2 py-0.5 rounded shadow">
-                      100 Episodes
+                    <div className={`absolute top-3 left-3 ${series.isCompletelyFree ? "bg-emerald-600" : "bg-red-600"} text-white font-black text-[10px] uppercase px-2 py-0.5 rounded shadow`}>
+                      {series.isCompletelyFree ? "⭐ 100% Free" : `${series.totalEpisodes} Episodes`}
                     </div>
                     <div className="absolute bottom-3 left-3 right-3">
                       <div className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">
@@ -157,7 +161,7 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="p-4 flex items-center justify-between text-xs text-zinc-400">
-                    <span>5 Episodes Free</span>
+                    <span>{series.isCompletelyFree ? "All 20 Episodes Free" : "5 Episodes Free"}</span>
                     <span className="flex items-center gap-1 text-white font-bold group-hover:text-red-400 transition">
                       Watch <Play className="w-3.5 h-3.5 fill-current" />
                     </span>

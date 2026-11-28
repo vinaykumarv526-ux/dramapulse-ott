@@ -22,7 +22,42 @@ export interface Series {
   views: string;
   rating: number;
   aiCast: string[];
+  isCompletelyFree?: boolean;
   episodes: Episode[];
+}
+
+// Helper to generate a completely free drama series with zero paywall
+export function generateFreeSeriesEpisodes(seriesTitle: string, baseThumbnail: string, count: number = 20): Episode[] {
+  const sampleVideos = [
+    "/videos/episode1.mp4",
+    "/videos/episode2.mp4",
+    "/videos/episode3.mp4",
+    "/videos/episode4.mp4",
+    "/videos/episode5.mp4"
+  ];
+  const episodeHooks = [
+    "The Serendipitous Encounter",
+    "Letters Left Behind",
+    "A Glimpse of the Past",
+    "Midnight Confession",
+    "The Hidden Truth Unveiled"
+  ];
+
+  const episodes: Episode[] = [];
+  for (let i = 1; i <= count; i++) {
+    episodes.push({
+      id: 2000 + i,
+      number: i,
+      title: `Ep ${i}: ${episodeHooks[(i - 1) % episodeHooks.length]}`,
+      duration: "1m 15s",
+      isFree: true, // 100% FREE - ALL EPISODES UNLOCKED!
+      hook: `Episode ${i} of ${seriesTitle}. Free to watch without any subscription.`,
+      cliffhanger: `Stream the next episode free on DramaPulse!`,
+      videoUrl: sampleVideos[(i - 1) % sampleVideos.length],
+      thumbnail: baseThumbnail
+    });
+  }
+  return episodes;
 }
 
 // Helper to generate 100 episodes for a series
@@ -109,5 +144,20 @@ export const sampleSeriesList: Series[] = [
     rating: 4.9,
     aiCast: ["Ryan Hayes (AI Model Kling v1.5)", "General Drake (AI Model Runway)", "Chloe Vance (AI Model MiniMax)"],
     episodes: generateEpisodesForSeries("Underdog: God of War Unmasked", "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80")
+  },
+  {
+    id: "destinys-crossroads-free",
+    title: "Destiny's Crossroads",
+    genre: "Romance & Destiny (100% Free Drama)",
+    tagline: "Watch all 20 episodes completely free. No subscription required.",
+    synopsis: "Two strangers exchange lost letters in a bustling train station, unaware their families share a 30-year secret. Stream every episode free of charge with zero paywall.",
+    coverImage: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+    totalEpisodes: 20,
+    freeEpisodesCount: 20,
+    isCompletelyFree: true,
+    views: "4.8M",
+    rating: 5.0,
+    aiCast: ["Elena Rostova (AI Model Kling v1.5)", "Lucas Wright (AI Model MiniMax)"],
+    episodes: generateFreeSeriesEpisodes("Destiny's Crossroads", "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80", 20)
   }
 ];
