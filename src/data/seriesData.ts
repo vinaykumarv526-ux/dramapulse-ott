@@ -28,11 +28,11 @@ export interface Series {
 // Helper to generate 100 episodes for a series
 export function generateEpisodesForSeries(seriesTitle: string, baseThumbnail: string): Episode[] {
   const sampleVideos = [
-    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
-    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyBlazes.mp4",
-    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+    "/videos/episode1.mp4",
+    "/videos/episode2.mp4",
+    "/videos/episode3.mp4",
+    "/videos/episode4.mp4",
+    "/videos/episode5.mp4"
   ];
 
   const episodeHooks = [

@@ -55,8 +55,24 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
     } else {
       if (videoRef.current) {
         videoRef.current.currentTime = 0;
-        videoRef.current.play().catch(() => {});
-        setIsPlaying(true);
+        const playPromise = videoRef.current.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              setIsPlaying(true);
+            })
+            .catch(() => {
+              // If unmuted autoplay is rejected by browser policy, mute and retry
+              if (videoRef.current) {
+                videoRef.current.muted = true;
+                setIsMuted(true);
+                videoRef.current
+                  .play()
+                  .then(() => setIsPlaying(true))
+                  .catch(() => setIsPlaying(false));
+              }
+            });
+        }
       }
     }
   }, [currentEpisode.id, isLocked]);
@@ -104,7 +120,9 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
         ref={videoRef}
         src={currentEpisode.videoUrl}
         poster={currentEpisode.thumbnail}
+        autoPlay
         playsInline
+        preload="auto"
         loop={false}
         muted={isMuted}
         onTimeUpdate={handleTimeUpdate}
@@ -140,11 +158,31 @@ export const VerticalVideoPlayer: React.FC<VerticalVideoPlayerProps> = ({
 
         {/* Audio Mute & Episode Drawer button */}
         <div className="flex items-center gap-2">
+          {isMuted && !isLocked && (
+            <button
+              onClick={() => {
+                if (videoRef.current) {
+                  videoRef.current.muted = false;
+                  setIsMuted(false);
+                }
+              }}
+              className="px-2.5 py-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center gap-1 shadow animate-pulse"
+            >
+              <VolumeX className="w-3 h-3" />
+              <span>Tap for Sound</span>
+            </button>
+          )}
           <button
-            onClick={() => setIsMuted(!isMuted)}
+            onClick={() => {
+              const newMuted = !isMuted;
+              if (videoRef.current) {
+                videoRef.current.muted = newMuted;
+              }
+              setIsMuted(newMuted);
+            }}
             className="p-2 rounded-full bg-black/50 backdrop-blur-md text-white hover:bg-black/80 transition"
           >
-            {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+            {isMuted ? <VolumeX className="w-4 h-4 text-amber-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
           </button>
           <button
             onClick={onOpenEpisodeDrawer}
